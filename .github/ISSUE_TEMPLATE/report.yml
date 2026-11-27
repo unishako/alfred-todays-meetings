@@ -1,0 +1,70 @@
+name: 不具合・動作の報告
+description: うまく動かないとき、または別の環境で動いたことの報告
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue は誰でも見られます。**会議 URL、予定のタイトル、参加者名、メールアドレスは書かないでください。**
+        スクリーンショットを添付する場合も、写っていないことを確認してください。
+  - type: dropdown
+    id: result
+    attributes:
+      label: 報告の種類
+      options:
+        - 不具合
+        - 問題なく動いた (動作報告)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS のバージョン
+      description: アップルメニュー › この Mac について で確認できます
+      placeholder: "例: 15.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac の種類
+      options:
+        - Apple シリコン
+        - Intel
+        - 分からない
+    validations:
+      required: true
+  - type: input
+    id: alfred
+    attributes:
+      label: Alfred のバージョン
+      placeholder: "例: 6.0.3"
+    validations:
+      required: true
+  - type: input
+    id: workflow
+    attributes:
+      label: ワークフローのバージョン
+      placeholder: "例: 1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: service
+    attributes:
+      label: 会議サービス
+      multiple: true
+      options:
+        - Zoom
+        - Google Meet
+        - Microsoft Teams
+        - Webex
+        - その他
+  - type: input
+    id: account
+    attributes:
+      label: カレンダーの種類
+      placeholder: "例: iCloud、Google、Exchange"
+  - type: textarea
+    id: detail
+    attributes:
+      label: 内容
+      description: 不具合の場合は、操作の手順、期待した動き、実際の動き、表示されたメッセージを書いてください

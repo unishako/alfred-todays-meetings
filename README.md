@@ -38,6 +38,8 @@ macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsof
 | 「カレンダーへのアクセスが許可されていません」 | システム設定 › プライバシーとセキュリティ › カレンダー で Alfred を許可する |
 | 予定が表示されない | 予定が「カレンダー」アプリに表示されるか、会議 URL が含まれているかを確認する |
 
+解決しない場合や、別の環境で動いた場合は [Issue](https://github.com/unishako/alfred-todays-meetings/issues/new/choose) で教えてください。
+
 ## プライバシー
 
 予定は手元の Mac で読み取るだけで、外部には送信しません。
