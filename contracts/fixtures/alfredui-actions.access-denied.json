@@ -1,0 +1,11 @@
+{
+  "update": {
+    "relayout": false,
+    "ids": {
+      "meetingsView": {
+        "placeholder": "カレンダーへのアクセスが許可されていません。システム設定 › プライバシーとセキュリティ › カレンダー で Alfred を許可してください",
+        "data": { "type": "basic", "src": [] }
+      }
+    }
+  }
+}

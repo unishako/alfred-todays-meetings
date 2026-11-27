@@ -1,0 +1,8 @@
+{
+  "name": "alfred-todays-meetings",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT"
+}

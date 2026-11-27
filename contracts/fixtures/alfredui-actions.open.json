@@ -1,0 +1,7 @@
+{
+  "open": {
+    "type": "url",
+    "src": "https://example.zoom.us/j/1234567890?pwd=xxxx"
+  },
+  "finish": {}
+}

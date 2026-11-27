@@ -1,0 +1,45 @@
+{
+  "update": {
+    "relayout": false,
+    "ids": {
+      "meetingsView": {
+        "placeholder": "Web会議の予定はありません",
+        "select": "8F2C1A7E-0000-4000-8000-000000000002@2026-11-21T10:00:00+09:00",
+        "data": {
+          "type": "basic",
+          "src": [
+            {
+              "uid": "8F2C1A7E-0000-4000-8000-000000000001@2026-11-21T09:30:00+09:00",
+              "icon.image": { "type": "symbol", "src": "video.fill" },
+              "title.text": "朝会",
+              "time.text": "09:30–09:45",
+              "meta.text": "Google Meet · 仕事",
+              "badge.text": "終了",
+              "badge.colour": "secondaryLabelColor",
+              "joinurl.text": "https://meet.google.com/abc-defg-hij"
+            },
+            {
+              "uid": "8F2C1A7E-0000-4000-8000-000000000002@2026-11-21T10:00:00+09:00",
+              "icon.image": { "type": "symbol", "src": "video.fill" },
+              "title.text": "設計レビュー",
+              "time.text": "10:00–11:00",
+              "meta.text": "Zoom · 仕事",
+              "badge.text": "進行中",
+              "badge.colour": "systemGreenColor",
+              "joinurl.text": "https://example.zoom.us/j/1234567890?pwd=xxxx"
+            },
+            {
+              "uid": "8F2C1A7E-0000-4000-8000-000000000003@2026-11-21T15:00:00+09:00",
+              "icon.image": { "type": "symbol", "src": "video.fill" },
+              "title.text": "(タイトルなし)",
+              "time.text": "15:00–15:30",
+              "meta.text": "Microsoft Teams · 個人",
+              "badge.text": "",
+              "joinurl.text": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_xxx"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

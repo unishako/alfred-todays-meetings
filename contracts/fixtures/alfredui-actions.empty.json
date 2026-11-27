@@ -1,0 +1,11 @@
+{
+  "update": {
+    "relayout": false,
+    "ids": {
+      "meetingsView": {
+        "placeholder": "Web会議の予定はありません",
+        "data": { "type": "basic", "src": [] }
+      }
+    }
+  }
+}

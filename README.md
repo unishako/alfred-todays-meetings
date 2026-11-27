@@ -1,0 +1,75 @@
+# Today's Meetings
+
+macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsoft Teams / Webex など) を抽出し、Alfred に一覧表示するワークフローです。`↩` で会議に参加できます。
+
+## 必要な環境
+
+- macOS 14 以降
+- Alfred 6 と Powerpack
+- macOS の「カレンダー」アプリに表示される予定 (Google カレンダーなどは、macOS にアカウントを追加すると表示されます)
+
+動作を確認したのは macOS 27.2 と Alfred 6.0.3 です。
+
+## 導入
+
+1. [Releases](https://github.com/unishako/alfred-todays-meetings/releases) から `Todays-Meetings.alfredworkflow` をダウンロードする
+2. ダブルクリックして、Alfred の取り込み画面で Import する
+3. Alfred で `mtg` を実行する
+4. 初回はカレンダーへのアクセス許可を求められるので、「フルアクセスを許可」を選ぶ
+
+## 使い方
+
+| 操作 | 動き |
+|---|---|
+| `mtg` | 今日の Web会議を一覧表示 |
+| `↑` / `↓` | 選択 |
+| `↩` またはダブルクリック | 会議 URL を開く |
+
+- 開催中の予定には「進行中」、終わった予定には「終了」が付きます
+- 終日の予定と、辞退した予定は表示しません
+- 予定の URL、場所、メモの順に会議 URL を探します
+
+## 困ったとき
+
+| 症状 | 確認すること |
+|---|---|
+| 「カレンダーへのアクセスが許可されていません」 | システム設定 › プライバシーとセキュリティ › カレンダー で Alfred を許可する |
+| 予定が表示されない | 予定が「カレンダー」アプリに表示されるか、会議 URL が含まれているかを確認する |
+
+## プライバシー
+
+予定は手元の Mac で読み取るだけで、外部には送信しません。
+
+## 開発
+
+必要なもの: Node.js (26 で確認)。
+
+```sh
+make build     # src/*.ts を型チェックして workflow/meetings.alfredui/scripts/ に出力
+make test      # ビルドしてテスト
+make package   # dist/Todays-Meetings.alfredworkflow を作る
+```
+
+実体は `osascript` で動く JavaScript (JXA) です。`workflow/meetings.alfredui/scripts/` はビルドの出力なので直接編集しません。仕様は [`contracts/README.md`](contracts/README.md) にあります。
+
+| パス | 役割 |
+|---|---|
+| `src/core.ts` | 型、URL 検出、抽出、UI 用への変換 (EventKit 非依存) |
+| `src/meetings.ts` | CLI と EventKit からの取得 |
+| `js-tests/` | テスト (`node:test`) |
+| `workflow/` | ワークフロー定義、アイコン、Alfred UI の画面定義 |
+| `contracts/` | 契約 (JSON Schema と fixture) |
+
+CLI は `workflow/meetings.alfredui/scripts/meetings` です。ターミナルから実行すると、カレンダーの権限はターミナルアプリに対して求められます。
+
+```sh
+meetings fetch [--from YYYY-MM-DD] [--days 1..14]       # 予定の JSON
+meetings ui-actions [--from YYYY-MM-DD] [--days 1..14]  # Alfred UI 用の JSON Actions
+meetings open-url <url>                                 # URL を開く JSON Actions
+```
+
+## ライセンス
+
+[MIT](LICENSE)
+
+Zoom、Google Meet、Microsoft Teams、Webex は各社の商標です。このワークフローは各社と関係のない非公式のものです。

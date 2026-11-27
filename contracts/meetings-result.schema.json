@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/meetings-result.schema.json",
+  "title": "MeetingsResult",
+  "description": "境界A: カレンダー取得層 (JXA/EventKit CLI `meetings fetch`) の stdout。UI 変換層はこの形だけに依存する。",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "range", "status"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0",
+      "description": "互換性のない変更時のみメジャーを上げる。フィールド追加はマイナー。"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "取得時刻。RFC 3339、ローカルタイムゾーンのオフセット付き (例: 2026-11-21T09:00:00+09:00)。timing の判定基準時刻。"
+    },
+    "range": {
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "string", "format": "date-time", "description": "検索範囲の開始 (含む)" },
+        "end": { "type": "string", "format": "date-time", "description": "検索範囲の終了 (含まない)" }
+      }
+    },
+    "status": { "enum": ["ok", "error"] },
+    "meetings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Meeting" },
+      "description": "start 昇順、同時刻は title 昇順。0 件は空配列 (null ではない)。"
+    },
+    "error": {
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/Error" }]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "ok" } } },
+      "then": {
+        "required": ["meetings"],
+        "properties": { "error": { "type": "null" } }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "error" } } },
+      "then": {
+        "required": ["error"],
+        "properties": {
+          "error": { "$ref": "#/$defs/Error" },
+          "meetings": { "maxItems": 0 }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Meeting": {
+      "type": "object",
+      "required": ["id", "title", "start", "end", "timing", "calendar", "location", "meetingUrl"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "不透明な識別子。繰り返し予定の各回で一意 (calendarItemIdentifier + 開始時刻から生成)。パースしないこと。"
+        },
+        "title": {
+          "type": "string",
+          "description": "予定のタイトル。空文字の場合がある。表示時の代替文言は UI 変換層の責務。"
+        },
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time", "description": "start 以上であること。" },
+        "timing": {
+          "enum": ["upcoming", "ongoing", "ended"],
+          "description": "generatedAt 時点での状態。upcoming: generatedAt < start / ongoing: start <= generatedAt < end / ended: end <= generatedAt"
+        },
+        "calendar": {
+          "type": "object",
+          "required": ["id", "title", "color"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string" },
+            "color": {
+              "oneOf": [
+                { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+                { "type": "null" }
+              ],
+              "description": "カレンダー色。取得できなければ null。"
+            }
+          }
+        },
+        "location": {
+          "type": ["string", "null"],
+          "description": "場所フィールドの生の値。未設定・空文字は null に正規化する。"
+        },
+        "meetingUrl": { "$ref": "#/$defs/MeetingUrl" }
+      }
+    },
+    "MeetingUrl": {
+      "type": "object",
+      "required": ["url", "provider", "source"],
+      "additionalProperties": false,
+      "description": "必須。Web会議URLを検出できなかった予定は meetings に含めない (抽出条件)。",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "https のみ。前後の空白・山括弧・末尾の句読点は除去済み。"
+        },
+        "provider": {
+          "enum": ["zoom", "google_meet", "microsoft_teams", "webex", "other"],
+          "description": "検出ルールは contracts/README.md の「Web会議URL検出ルール」を参照。enum の追加はマイナー変更。UI 側は未知の値を other として扱うこと。"
+        },
+        "source": {
+          "enum": ["url", "location", "notes"],
+          "description": "URL を見つけたフィールド。優先順位 url > location > notes。"
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "calendar_access_denied",
+            "calendar_access_restricted",
+            "calendar_fetch_failed",
+            "invalid_arguments"
+          ],
+          "description": "UI の振る舞いを分ける単位。calendar_access_denied / restricted はシステム設定への誘導を表示する。"
+        },
+        "message": {
+          "type": "string",
+          "description": "開発者向けの説明 (英語)。ユーザー向け文言は UI 変換層が code から決める。"
+        }
+      }
+    }
+  }
+}

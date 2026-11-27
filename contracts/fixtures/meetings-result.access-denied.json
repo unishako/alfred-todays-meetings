@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-11-21T10:15:00+09:00",
+  "range": {
+    "start": "2026-11-21T00:00:00+09:00",
+    "end": "2026-11-22T00:00:00+09:00"
+  },
+  "status": "error",
+  "meetings": [],
+  "error": {
+    "code": "calendar_access_denied",
+    "message": "EKAuthorizationStatus is denied for events."
+  }
+}

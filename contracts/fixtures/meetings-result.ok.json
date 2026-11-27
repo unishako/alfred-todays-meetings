@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-11-21T10:15:00+09:00",
+  "range": {
+    "start": "2026-11-21T00:00:00+09:00",
+    "end": "2026-11-22T00:00:00+09:00"
+  },
+  "status": "ok",
+  "meetings": [
+    {
+      "id": "8F2C1A7E-0000-4000-8000-000000000001@2026-11-21T09:30:00+09:00",
+      "title": "朝会",
+      "start": "2026-11-21T09:30:00+09:00",
+      "end": "2026-11-21T09:45:00+09:00",
+      "timing": "ended",
+      "calendar": { "id": "CAL-WORK", "title": "仕事", "color": "#1BADF8" },
+      "location": null,
+      "meetingUrl": {
+        "url": "https://meet.google.com/abc-defg-hij",
+        "provider": "google_meet",
+        "source": "url"
+      }
+    },
+    {
+      "id": "8F2C1A7E-0000-4000-8000-000000000002@2026-11-21T10:00:00+09:00",
+      "title": "設計レビュー",
+      "start": "2026-11-21T10:00:00+09:00",
+      "end": "2026-11-21T11:00:00+09:00",
+      "timing": "ongoing",
+      "calendar": { "id": "CAL-WORK", "title": "仕事", "color": "#1BADF8" },
+      "location": "https://example.zoom.us/j/1234567890?pwd=xxxx",
+      "meetingUrl": {
+        "url": "https://example.zoom.us/j/1234567890?pwd=xxxx",
+        "provider": "zoom",
+        "source": "location"
+      }
+    },
+    {
+      "id": "8F2C1A7E-0000-4000-8000-000000000003@2026-11-21T15:00:00+09:00",
+      "title": "",
+      "start": "2026-11-21T15:00:00+09:00",
+      "end": "2026-11-21T15:30:00+09:00",
+      "timing": "upcoming",
+      "calendar": { "id": "CAL-PRIVATE", "title": "個人", "color": null },
+      "location": "会議室A",
+      "meetingUrl": {
+        "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_xxx",
+        "provider": "microsoft_teams",
+        "source": "notes"
+      }
+    }
+  ],
+  "error": null
+}

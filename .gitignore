@@ -1,0 +1,5 @@
+node_modules/
+workflow/meetings.alfredui/scripts/
+dist/
+*.log
+.DS_Store

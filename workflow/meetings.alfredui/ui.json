@@ -1,0 +1,108 @@
+{
+  "bundleid": "com.github.unishako.alfred-todays-meetings",
+  "log": {
+    "path": "meetings.log",
+    "level": "error",
+    "timestamp": true,
+    "internal": true
+  },
+  "window": {
+    "title": "Today's Meetings",
+    "padding": 8,
+    "root": {
+      "type": "view",
+      "id": "rootView",
+      "layout": "border",
+      "spacing": 6,
+      "events": [
+        {
+          "triggers": "launched",
+          "action": { "type": "script", "src": "scripts/meetings", "args": ["ui-actions"], "async": true }
+        }
+      ],
+      "shortcuts": [
+        { "shortcut": "↑", "action": { "type": "function", "src": "meetingsView", "args": "selectprevious" } },
+        { "shortcut": "↓", "action": { "type": "function", "src": "meetingsView", "args": "selectnext" } },
+        {
+          "shortcut": "↩",
+          "action": { "type": "script", "src": "scripts/meetings", "args": ["open-url", "{value:meetingsView.selected.joinurl.text}"] }
+        }
+      ],
+      "components": [
+        {
+          "type": "dataview",
+          "id": "meetingsView",
+          "constraints": { "region": "centre" },
+          "placeholder": "読み込み中…",
+          "behaviour": { "selection": { "wrap": "vertical" } },
+          "events": [
+            {
+              "triggers": "doubleclicked",
+              "action": { "type": "script", "src": "scripts/meetings", "args": ["open-url", "{value:meetingsView.selected.joinurl.text}"] }
+            }
+          ],
+          "cell": {
+            "height": 56,
+            "root": {
+              "type": "view",
+              "id": "cellRoot",
+              "layout": "border",
+              "padding": 6,
+              "spacing": 8,
+              "cornerradius": 6,
+              "components": [
+                {
+                  "type": "imageview",
+                  "id": "icon",
+                  "resize": "fit",
+                  "constraints": { "region": "left", "position": "centre", "size": { "width": 32, "height": 32 } }
+                },
+                {
+                  "type": "view",
+                  "layout": "inline",
+                  "direction": "vertical",
+                  "spacing": 2,
+                  "constraints": { "region": "centre" },
+                  "components": [
+                    { "type": "label", "id": "title", "font": { "weight": "bold" }, "textalign": "left", "constraints": { "size": { "height": 20 } } },
+                    {
+                      "type": "view",
+                      "layout": "border",
+                      "spacing": 8,
+                      "constraints": { "size": { "height": 20 } },
+                      "components": [
+                        { "type": "label", "id": "time", "textalign": "left", "constraints": { "region": "left" } },
+                        { "type": "label", "id": "meta", "colour": "secondaryLabelColor", "textalign": "left", "constraints": { "region": "centre" } }
+                      ]
+                    },
+                    { "type": "label", "id": "joinurl", "hidden": true }
+                  ]
+                },
+                {
+                  "type": "label",
+                  "id": "badge",
+                  "textalign": "right",
+                  "constraints": { "region": "right", "position": "centre" }
+                }
+              ]
+            },
+            "init": {
+              "cellRoot.background": null,
+              "title.colour": null,
+              "time.colour": null
+            },
+            "selected": {
+              "cellRoot.background": "alfredSelectedResultBackgroundColor",
+              "title.colour": "alfredSelectedResultTextColor",
+              "time.colour": "alfredSelectedResultTextColor"
+            }
+          },
+          "data": {
+            "type": "basic",
+            "src": []
+          }
+        }
+      ]
+    }
+  }
+}

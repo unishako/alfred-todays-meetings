@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/alfredui-meetings-actions.schema.json",
+  "title": "AlfredUIMeetingsActions",
+  "description": "境界B: UI 変換層の stdout。Alfred UI が JSON Actions として解釈する。`meetings ui-actions` は UpdateMeetings、`meetings open-url` は OpenMeeting / CloseUI を出す。対象コンポーネント id は ui.json と一致させること (README の「UI コンポーネント id」参照)。",
+  "oneOf": [
+    { "$ref": "#/$defs/UpdateMeetings" },
+    { "$ref": "#/$defs/OpenMeeting" },
+    { "$ref": "#/$defs/CloseUI" }
+  ],
+  "$defs": {
+    "UpdateMeetings": {
+      "type": "object",
+      "required": ["update"],
+      "additionalProperties": false,
+      "properties": {
+        "update": {
+          "type": "object",
+          "required": ["ids"],
+          "additionalProperties": false,
+          "properties": {
+            "relayout": { "const": false },
+            "ids": {
+              "type": "object",
+              "required": ["meetingsView"],
+              "additionalProperties": false,
+              "properties": {
+                "meetingsView": {
+                  "type": "object",
+                  "required": ["placeholder", "data"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "placeholder": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "行が 0 件のときに表示される文言。0件時: 「Web会議の予定はありません」、エラー時: code ごとの文言。"
+                    },
+                    "select": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "初期選択する行の uid。最初の ongoing → 最初の upcoming → 先頭行 の順で決める。src が空のときは出力しない。(スパイク S4 で動作確認済み)"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": ["type", "src"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": { "const": "basic" },
+                        "src": {
+                          "type": "array",
+                          "items": { "$ref": "#/$defs/Row" },
+                          "description": "MeetingsResult.meetings と同じ順序。エラー時は空配列。"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "OpenMeeting": {
+      "type": "object",
+      "description": "`meetings open-url <url>` で url が検証を通ったときの出力。URL を開いて UI を閉じる。",
+      "required": ["open", "finish"],
+      "additionalProperties": false,
+      "properties": {
+        "open": {
+          "type": "object",
+          "required": ["type", "src"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "url" },
+            "src": { "type": "string", "pattern": "^https://" }
+          }
+        },
+        "finish": {
+          "type": "object",
+          "maxProperties": 0
+        }
+      }
+    },
+    "CloseUI": {
+      "type": "object",
+      "description": "`meetings open-url <url>` で url が https で始まらない・空・URL として不正なときの出力。何も開かずに UI を閉じる。Row の joinurl.text は常に https なので、実質「一覧が空 (予定なし・エラー) のときに ↩」の場合。",
+      "required": ["finish"],
+      "additionalProperties": false,
+      "properties": {
+        "finish": {
+          "type": "object",
+          "maxProperties": 0
+        }
+      }
+    },
+    "Image": {
+      "description": "行の左に出すアイコン (Alfred UI の IMAGE 型)。全 provider 共通で SF Symbol \"video.fill\"。サービス名は meta.text で示す。",
+      "type": "object",
+      "required": ["type", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "symbol" },
+        "src": { "const": "video.fill" }
+      }
+    },
+    "Row": {
+      "type": "object",
+      "description": "dataview の 1 行。キーは \"<セル内コンポーネントid>.<プロパティ>\" (Alfred UI basic provider の形式)。",
+      "required": ["uid", "icon.image", "title.text", "time.text", "meta.text", "badge.text", "joinurl.text"],
+      "additionalProperties": false,
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "description": "= Meeting.id" },
+        "icon.image": { "$ref": "#/$defs/Image" },
+        "title.text": { "type": "string", "minLength": 1, "description": "Meeting.title。空なら「(タイトルなし)」。" },
+        "time.text": { "type": "string", "minLength": 1, "description": "例: \"10:00–10:30\"。日をまたぐ場合は \"11/21 23:00–11/22 00:30\"。" },
+        "meta.text": { "type": "string", "description": "例: \"Zoom · 仕事\" (プロバイダ表示名 · カレンダー名)。" },
+        "badge.text": { "enum": ["", "進行中", "終了"], "description": "timing: upcoming→\"\" / ongoing→\"進行中\" / ended→\"終了\"" },
+        "badge.colour": { "enum": ["systemGreenColor", "secondaryLabelColor"], "description": "任意。ongoing→systemGreenColor / ended→secondaryLabelColor" },
+        "joinurl.text": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "= Meeting.meetingUrl.url。セル内の hidden ラベルに保持し、↩ 時に script action の args \"{value:meetingsView.selected.joinurl.text}\" で `meetings open-url` に渡す。"
+        }
+      }
+    }
+  }
+}
