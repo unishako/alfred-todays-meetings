@@ -58,7 +58,7 @@ make package   # dist/Todays-Meetings.alfredworkflow を作る
 |---|---|
 | `src/core.ts` | 型、URL 検出、抽出、UI 用への変換 (EventKit 非依存) |
 | `src/meetings.ts` | CLI と EventKit からの取得 |
-| `js-tests/` | テスト (`node:test`) |
+| `tests/` | テスト (`node:test`、TypeScript) |
 | `workflow/` | ワークフロー定義、アイコン、Alfred UI の画面定義 |
 | `contracts/` | 契約 (JSON Schema と fixture) |
 

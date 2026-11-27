@@ -81,7 +81,7 @@ function toEvent(event: any): CalendarEvent | null {
 }
 
 /** core.fetchMeetings に渡す取得元。権限が未決定なら先に要求する */
-const eventKitSource = (core: typeof MeetingsCore): EventSource => range => {
+const eventKitSource = (core: typeof MeetingsCore): CalendarSource => range => {
   if (authorizationStatus() === STATUS_NOT_DETERMINED) requestAccess()
   const error = core.authorizationError(authorizationStatus())
   if (error) return { error }

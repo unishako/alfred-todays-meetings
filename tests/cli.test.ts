@@ -1,14 +1,13 @@
 // 実際の osascript で scripts/meetings を起動する (カレンダーは読まない)
-'use strict'
-const test = require('node:test')
-const assert = require('node:assert/strict')
-const { spawnSync } = require('node:child_process')
-const path = require('node:path')
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import path from 'node:path'
 
-const script = path.join(__dirname, '../workflow/meetings.alfredui/scripts/meetings')
+const script = path.join(import.meta.dirname, '../workflow/meetings.alfredui/scripts/meetings')
 const options = { skip: process.platform !== 'darwin' && 'osascript は macOS のみ', timeout: 60000 }
 
-function run(args, cwd) {
+function run(args: string[], cwd?: string) {
   const { status, stdout, stderr } = spawnSync(script, args, { encoding: 'utf8', cwd, timeout: 30000 })
   return { status, stdout, stderr }
 }
@@ -27,7 +26,7 @@ test('open-url: 引数なしは閉じるだけ', options, () => {
 })
 
 test('相対パスで起動しても core.js を読み込める (Alfred UI と同じ形)', options, () => {
-  const uiRoot = path.join(__dirname, '../workflow/meetings.alfredui')
+  const uiRoot = path.join(import.meta.dirname, '../workflow/meetings.alfredui')
   const { status, stdout, stderr } = spawnSync('scripts/meetings', ['open-url', ''], { encoding: 'utf8', cwd: uiRoot })
   assert.equal(status, 0, stderr)
   assert.deepEqual(JSON.parse(stdout), { finish: {} })

@@ -14,9 +14,10 @@ build: node_modules
 	mv $(UI_DIR)/scripts/meetings.js $(UI_DIR)/scripts/meetings
 	chmod +x $(UI_DIR)/scripts/meetings
 
-## ビルドしてテストする
+## ビルドし、テストを型チェックして実行する (Node が型を取り除いて直接実行する)
 test: build
-	TZ=Asia/Tokyo node --test "js-tests/**/*.test.js"
+	npx tsc -p tests
+	TZ=Asia/Tokyo node --test "tests/**/*.test.ts"
 
 ## Alfred に取り込める .alfredworkflow を作る (ダブルクリックでインポート)
 package: test

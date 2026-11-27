@@ -162,16 +162,16 @@ meetings open-url <url>
 
 ## 検証方法
 
-- `make test` で `src/*.ts` を型チェック・ビルドし、出力した `core.js` を `js-tests/` (`node:test`、`TZ=Asia/Tokyo`) で検証する
+- `make test` で `src/*.ts` を型チェック・ビルドし、テスト (`tests/*.test.ts`) を型チェックしてから、出力した `core.js` を `node:test` (`TZ=Asia/Tokyo`) で検証する
 - Schema の制約は TypeScript の型で表現する:
   - enum (`status` / `timing` / `provider` / `source` / `error.code` / `badge.text`) → 文字列リテラルの union
   - `status` と `meetings` / `error` の組み合わせ → `MeetingsResult` を判別可能な union にして排他にする
   - `additionalProperties: false` → golden test (fixture と構造が完全一致) で余計なキーが無いことを保証する
 - `^https://` は URL 検出のテストで担保する。`end >= start` は抽出処理で保証する
 - Schema ファイルは仕様書として正とし、変更したら上記の型とテストを同じ変更で更新する
-- Schema (`js-tests/contracts.test.js`): `contracts/` の JSON の構文と、fixture と実装の出力が Schema に適合することを確認する
+- Schema (`tests/contracts.test.ts`): `contracts/` の JSON の構文と、fixture と実装の出力が Schema に適合することを確認する
 - 取得層: EventKit は取得関数として差し替え、スタブのイベントから生成した出力を fixture と比較する (成功 / 0 件 / 権限拒否 / 終日 / URL なし / 日またぎ)。権限の状態からエラーへの変換も `core.ts` でテストする
-- 起動 (`js-tests/cli.test.js`、macOS のみ): `osascript` で `scripts/meetings` を実行し、カレンダーを読まないコマンドの出力と終了コードを確認する。EventKit からの取得は自動テストの対象外で、実機で確認する
+- 起動 (`tests/cli.test.ts`、macOS のみ): `osascript` で `scripts/meetings` を実行し、カレンダーを読まないコマンドの出力と終了コードを確認する。EventKit からの取得は自動テストの対象外で、実機で確認する
 - 変換層: `fixtures/meetings-result.{ok,empty,access-denied}.json` を入力にして、出力が `alfredui-actions.{ok,empty,access-denied}.json` と一致すること (golden test)
 - `open-url`: https の URL → `alfredui-actions.open.json` の形、空文字・`{value:...}`・`http://` → `alfredui-actions.close.json`
 - E2E: Alfred 上で `mtg` を実行し、一覧の表示と ↩ での参加 URL オープンを確認する

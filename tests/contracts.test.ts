@@ -1,30 +1,31 @@
 // contracts/ の Schema と fixture、実装の出力が一致することの検証
-'use strict'
-const test = require('node:test')
-const assert = require('node:assert/strict')
-const fs = require('node:fs')
-const path = require('node:path')
-const Ajv = require('ajv/dist/2020')
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+import { Ajv2020 } from 'ajv/dist/2020.js'
 
-const root = path.join(__dirname, '..')
+const root = path.join(import.meta.dirname, '..')
 const contracts = path.join(root, 'contracts')
-const core = require(path.join(root, 'workflow/meetings.alfredui/scripts/core.js'))
+const core: typeof MeetingsCore =
+  createRequire(import.meta.url)(path.join(root, 'workflow/meetings.alfredui/scripts/core.js'))
 
-const readJSON = file => JSON.parse(fs.readFileSync(path.join(contracts, file), 'utf8'))
-const jsonFiles = fs.readdirSync(contracts, { recursive: true }).filter(f => f.endsWith('.json'))
-const fixtures = prefix => jsonFiles.filter(f => f.startsWith(path.join('fixtures', prefix)))
+const readJSON = (file: string) => JSON.parse(fs.readFileSync(path.join(contracts, file), 'utf8'))
+const jsonFiles = fs.readdirSync(contracts, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.json'))
+const fixtures = (prefix: string) => jsonFiles.filter(f => f.startsWith(path.join('fixtures', prefix)))
 
-function validator(schemaFile) {
+function validator(schemaFile: string) {
   // 必須キーや型を if / then 側で省略する書き方を許可する。未知のキーワードはエラーのまま
-  const ajv = new Ajv({ allErrors: true, strictTypes: false, strictRequired: false })
+  const ajv = new Ajv2020({ allErrors: true, strictTypes: false, strictRequired: false })
   ajv.addFormat('date-time', /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/)
   ajv.addFormat('uri', /^[a-z][a-z0-9+.-]*:\S+$/i)
   const validate = ajv.compile(readJSON(schemaFile))
   return {
-    accepts(value, label) {
+    accepts(value: unknown, label: string) {
       assert.ok(validate(JSON.parse(JSON.stringify(value))), `${label}: ${ajv.errorsText(validate.errors)}`)
     },
-    rejects(value, label) {
+    rejects(value: unknown, label: string) {
       assert.equal(validate(value), false, `${label} は拒否されるべき`)
     },
   }

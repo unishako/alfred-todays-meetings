@@ -73,7 +73,7 @@ type MeetingsResult = {
   | { status: 'error'; meetings: []; error: MeetingsError }
 )
 
-type EventSource = (range: DateRange) =>
+type CalendarSource = (range: DateRange) =>
   | { events: CalendarEvent[]; error?: undefined }
   | { error: MeetingsError; events?: undefined }
 
@@ -315,7 +315,7 @@ var MeetingsCore = (() => {
   }
 
   /** 境界A (MeetingsResult) */
-  function fetchMeetings(args: string[], now: Date, source: EventSource): MeetingsResult {
+  function fetchMeetings(args: string[], now: Date, source: CalendarSource): MeetingsResult {
     const header = (range: DateRange) => ({
       schemaVersion: '1.0' as const,
       generatedAt: iso8601(now),
