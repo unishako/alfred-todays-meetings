@@ -2,6 +2,8 @@
 
 macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsoft Teams / Webex など) を抽出し、Alfred に一覧表示するワークフローです。`↩` で会議に参加できます。
 
+![今日の Web会議の一覧。タイトル、時刻、サービス名、カレンダー名と「進行中」の表示](images/screenshot.png)
+
 ## 必要な環境
 
 - macOS 14 以降
