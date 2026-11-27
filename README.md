@@ -10,7 +10,7 @@ macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsof
 - Alfred 6 と Powerpack
 - macOS の「カレンダー」アプリに表示される予定 (Google カレンダーなどは、macOS にアカウントを追加すると表示されます)
 
-動作を確認したのは macOS 27.2 と Alfred 6.0.3 です。
+動作を確認したのは macOS 27.2 と Alfred 6.0.3 です (開発機と別の Mac 1 台)。ほかのバージョンでは未確認です。
 
 ## 導入
 
