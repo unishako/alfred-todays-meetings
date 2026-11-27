@@ -248,6 +248,27 @@ test('open-url: 不正な値は開かない', () => {
   }
 })
 
+// ---- カレンダーの権限
+
+test('権限: フルアクセスだけがエラーなし', () => {
+  assert.equal(core.authorizationError(3), null)
+})
+
+test('権限: 状態ごとのエラーコード', () => {
+  const cases = [
+    [0, 'calendar_access_denied', /not granted/],
+    [1, 'calendar_access_restricted', /restricted/],
+    [2, 'calendar_access_denied', /denied/],
+    [4, 'calendar_access_denied', /writeOnly/],
+    [99, 'calendar_fetch_failed', /99/],
+  ]
+  for (const [status, code, message] of cases) {
+    const error = core.authorizationError(status)
+    assert.equal(error.code, code, `status ${status}`)
+    assert.match(error.message, message)
+  }
+})
+
 // ---- 表示の細かいルール
 
 const meeting = (id, timing, extra = {}) => ({

@@ -48,7 +48,7 @@ macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsof
 
 ```sh
 make build     # src/*.ts を型チェックして workflow/meetings.alfredui/scripts/ に出力
-make test      # ビルドしてテスト
+make test      # ビルドしてテスト (CI でも push と pull request のたびに実行)
 make package   # dist/Todays-Meetings.alfredworkflow を作る
 ```
 

@@ -9,7 +9,7 @@ ObjC.import('stdlib')
 
 const ENTITY_EVENT = 0
 const PARTICIPANT_DECLINED = 3
-const STATUS = { notDetermined: 0, restricted: 1, denied: 2, fullAccess: 3, writeOnly: 4 }
+const STATUS_NOT_DETERMINED = 0
 const WAIT_SECONDS = 60
 
 /** この script と同じフォルダの core.js を読み込む */
@@ -36,29 +36,8 @@ function requestAccess(): void {
     done = true
   })
   const deadline = Date.now() + WAIT_SECONDS * 1000
-  while (!done && authorizationStatus() === STATUS.notDetermined && Date.now() < deadline) {
+  while (!done && authorizationStatus() === STATUS_NOT_DETERMINED && Date.now() < deadline) {
     $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.1))
-  }
-}
-
-/** フルアクセスがあれば null、無ければエラーを返す */
-function authorize(): MeetingsError | null {
-  if (authorizationStatus() === STATUS.notDetermined) requestAccess()
-  const status = authorizationStatus()
-  const error = (code: ErrorCode, message: string): MeetingsError => ({ code, message })
-  switch (status) {
-    case STATUS.fullAccess:
-      return null
-    case STATUS.notDetermined:
-      return error('calendar_access_denied', 'Full access to events was not granted.')
-    case STATUS.restricted:
-      return error('calendar_access_restricted', 'EKAuthorizationStatus is restricted for events.')
-    case STATUS.denied:
-      return error('calendar_access_denied', 'EKAuthorizationStatus is denied for events.')
-    case STATUS.writeOnly:
-      return error('calendar_access_denied', 'EKAuthorizationStatus is writeOnly for events.')
-    default:
-      return error('calendar_fetch_failed', `Unknown EKAuthorizationStatus: ${status}`)
   }
 }
 
@@ -101,9 +80,10 @@ function toEvent(event: any): CalendarEvent | null {
   }
 }
 
-/** core.fetchMeetings に渡す取得元 */
-const eventKitSource: EventSource = range => {
-  const error = authorize()
+/** core.fetchMeetings に渡す取得元。権限が未決定なら先に要求する */
+const eventKitSource = (core: typeof MeetingsCore): EventSource => range => {
+  if (authorizationStatus() === STATUS_NOT_DETERMINED) requestAccess()
+  const error = core.authorizationError(authorizationStatus())
   if (error) return { error }
   // 権限取得直後は新しいストアで読む
   const store = $.EKEventStore.alloc.init
@@ -126,7 +106,7 @@ const log = (line: string) => write($.NSFileHandle.fileHandleWithStandardError, 
 function run(argv: string[]): void {
   const [command, ...args] = argv
   const core = loadCore()
-  const fetch = () => core.fetchMeetings(args, new Date(), eventKitSource)
+  const fetch = () => core.fetchMeetings(args, new Date(), eventKitSource(core))
 
   switch (command) {
     case 'fetch': {
