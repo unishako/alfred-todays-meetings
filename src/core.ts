@@ -338,9 +338,10 @@ var MeetingsCore = (() => {
 
   // ---- Alfred UI の JSON Actions (境界B)
 
-  /** 同日: "10:00–10:30" / 日またぎ: "11/21 23:00–11/22 00:30" */
+  /** 同日 (翌日の 0 時ちょうど終了を含む): "23:00–00:00" / 日またぎ: "11/21 23:00–11/22 00:30" */
   function timeText(start: Date, end: Date): string {
-    const withDay = dayText(start) !== dayText(end)
+    const nextMidnight = makeRange(startOfDay(start), 1).end
+    const withDay = dayText(start) !== dayText(end) && end.getTime() !== nextMidnight.getTime()
     const text = (d: Date) => (withDay ? `${d.getMonth() + 1}/${d.getDate()} ` : '') + clockText(d)
     return `${text(start)}–${text(end)}`
   }

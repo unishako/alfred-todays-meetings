@@ -113,7 +113,7 @@
         "uid": { "type": "string", "minLength": 1, "description": "= Meeting.id" },
         "icon.image": { "$ref": "#/$defs/Image" },
         "title.text": { "type": "string", "minLength": 1, "description": "Meeting.title。空なら「(タイトルなし)」。" },
-        "time.text": { "type": "string", "minLength": 1, "description": "例: \"10:00–10:30\"。日をまたぐ場合は \"11/21 23:00–11/22 00:30\"。" },
+        "time.text": { "type": "string", "minLength": 1, "description": "例: \"10:00–10:30\"。日をまたぐ場合は \"11/21 23:00–11/22 00:30\"。開始日の翌日の 0 時ちょうどに終わる場合は日またぎとせず \"23:00–00:00\"。" },
         "meta.text": { "type": "string", "description": "例: \"Zoom · 仕事\" (プロバイダ表示名 · カレンダー名)。" },
         "badge.text": { "enum": ["", "進行中", "終了"], "description": "timing: upcoming→\"\" / ongoing→\"進行中\" / ended→\"終了\"" },
         "badge.colour": { "enum": ["systemGreenColor", "secondaryLabelColor"], "description": "任意。ongoing→systemGreenColor / ended→secondaryLabelColor" },
