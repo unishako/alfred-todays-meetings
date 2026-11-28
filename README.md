@@ -1,5 +1,13 @@
 # Today's Meetings
 
+[![CI](https://github.com/unishako/alfred-todays-meetings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/unishako/alfred-todays-meetings/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/unishako/alfred-todays-meetings/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/unishako/alfred-todays-meetings/actions/workflows/github-code-scanning/codeql)
+[![最新リリース](https://img.shields.io/github/v/release/unishako/alfred-todays-meetings)](https://github.com/unishako/alfred-todays-meetings/releases/latest)
+[![ダウンロード数](https://img.shields.io/github/downloads/unishako/alfred-todays-meetings/total)](https://github.com/unishako/alfred-todays-meetings/releases)
+[![ライセンス](https://img.shields.io/github/license/unishako/alfred-todays-meetings)](LICENSE)
+[![macOS 14 以降](https://img.shields.io/badge/macOS-14%2B-lightgrey?logo=apple)](#必要な環境)
+[![Alfred 6](https://img.shields.io/badge/Alfred-6-5C1F87?logo=alfred)](#必要な環境)
+
 macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsoft Teams / Webex など) を抽出し、Alfred に一覧表示するワークフローです。`↩` で会議に参加できます。
 
 ![今日の Web会議の一覧。タイトル、時刻、サービス名、カレンダー名と「進行中」の表示](images/screenshot.png)
