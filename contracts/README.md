@@ -162,7 +162,7 @@ meetings open-url <url>
 
 ## 検証方法
 
-- `npm test` は、生成した型と Schema の一致、ビルドと型チェックを確認し、`node:test` (`TZ=Asia/Tokyo`) を実行する。`src/core/` のカバレッジが 80% 未満なら失敗する
+- `npm test` は、整形と静的解析 (Biome)、生成した型と Schema の一致、ビルドと型チェックを確認し、`node:test` (`TZ=Asia/Tokyo`) を実行する。`src/core/` のカバレッジが 80% 未満なら失敗する
 - 型は Schema から生成する (`npm run generate` → `src/generated/`)。手で書き直さない
   - enum は文字列リテラルの union、`status` と `meetings` / `error` の組み合わせは `OkResult | ErrorResult` の union になる
   - `additionalProperties: false` は golden test (fixture と構造が完全一致) でも確認する

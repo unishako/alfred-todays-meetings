@@ -24,7 +24,10 @@ export function parseHTTPS(text: string | null | undefined): { host: string; pat
 
 /** 前後の空白・山括弧、末尾の . , ) を除去する */
 function normalizeURL(text: string): string {
-  return text.trim().replace(/^</, '').replace(/[.,)>]+$/, '')
+  return text
+    .trim()
+    .replace(/^</, '')
+    .replace(/[.,)>]+$/, '')
 }
 
 function candidates(text: string | null): string[] {
@@ -35,9 +38,11 @@ function candidates(text: string | null): string[] {
 function knownProvider(text: string): Provider | null {
   const url = parseHTTPS(text)
   if (!url) return null
-  const found = PROVIDERS.find(({ hosts, paths }) =>
-    hosts.some(h => url.host === h || url.host.endsWith(`.${h}`)) &&
-    (!paths || paths.some(p => url.path.startsWith(p))))
+  const found = PROVIDERS.find(
+    ({ hosts, paths }) =>
+      hosts.some((h) => url.host === h || url.host.endsWith(`.${h}`)) &&
+      (!paths || paths.some((p) => url.path.startsWith(p))),
+  )
   return found?.id ?? null
 }
 

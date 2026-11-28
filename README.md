@@ -51,7 +51,9 @@ macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsof
 ```sh
 npm ci              # 依存をインストール
 npm run build       # src/*.ts を型チェックして workflow/meetings.alfredui/scripts/ に出力
-npm test            # ビルドしてテスト (カバレッジが 80% 未満なら失敗)
+npm run lint        # Biome で整形と静的解析を確認
+npm run format      # 整形と安全な自動修正を適用
+npm test            # lint、型、ビルドを確認してテスト (カバレッジが 80% 未満なら失敗)
 npm run package     # テストして dist/Todays-Meetings.alfredworkflow を作る (CI でも実行)
 npm run clean       # 生成物と node_modules を削除
 ```

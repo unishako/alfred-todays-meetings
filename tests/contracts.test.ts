@@ -1,17 +1,18 @@
 // contracts/ の Schema と fixture、実装の出力が一致することの検証
-import test from 'node:test'
+
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import * as core from '../src/core/index.ts'
+import test from 'node:test'
 import { Ajv2020 } from 'ajv/dist/2020.js'
+import * as core from '../src/core/index.ts'
 
 const root = path.join(import.meta.dirname, '..')
 const contracts = path.join(root, 'contracts')
 
 const readJSON = (file: string) => JSON.parse(fs.readFileSync(path.join(contracts, file), 'utf8'))
-const jsonFiles = fs.readdirSync(contracts, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.json'))
-const fixtures = (prefix: string) => jsonFiles.filter(f => f.startsWith(path.join('fixtures', prefix)))
+const jsonFiles = fs.readdirSync(contracts, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.json'))
+const fixtures = (prefix: string) => jsonFiles.filter((f) => f.startsWith(path.join('fixtures', prefix)))
 
 function validator(schemaFile: string) {
   // 必須キーや型を if / then 側で省略する書き方を許可する。未知のキーワードはエラーのまま
@@ -42,12 +43,25 @@ test('境界A: fixture と実装の出力が Schema に適合する', () => {
 
   const now = new Date()
   const event = {
-    identifier: 'E1', title: '定例', start: now, end: now, isAllDay: false, isDeclined: false,
-    url: 'https://meet.google.com/a', location: null, notes: null,
+    identifier: 'E1',
+    title: '定例',
+    start: now,
+    end: now,
+    isAllDay: false,
+    isDeclined: false,
+    url: 'https://meet.google.com/a',
+    location: null,
+    notes: null,
     calendar: { id: 'C', title: '仕事', color: null },
   }
-  schema.accepts(core.fetchMeetings([], now, () => ({ events: [event] })), 'ok')
-  schema.accepts(core.fetchMeetings(['--days', '0'], now, () => ({ events: [] })), 'invalid arguments')
+  schema.accepts(
+    core.fetchMeetings([], now, () => ({ events: [event] })),
+    'ok',
+  )
+  schema.accepts(
+    core.fetchMeetings(['--days', '0'], now, () => ({ events: [] })),
+    'invalid arguments',
+  )
 })
 
 test('境界A: Schema は不正な値を拒否する', () => {

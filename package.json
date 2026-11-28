@@ -15,11 +15,13 @@
   },
   "scripts": {
     "build": "sh scripts/build.sh",
+    "lint": "biome check --error-on-warnings",
+    "format": "biome check --write",
+    "generate": "node scripts/generate-types.mjs",
     "typecheck": "tsc -p tests",
-    "test": "npm run generate -- --check && npm run build && npm run typecheck && TZ=Asia/Tokyo node --test --experimental-test-coverage --test-coverage-include='src/core/**' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 'tests/**/*.test.ts'",
+    "test": "npm run lint && npm run generate -- --check && npm run build && npm run typecheck && TZ=Asia/Tokyo node --test --experimental-test-coverage --test-coverage-include='src/core/**' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 'tests/**/*.test.ts'",
     "package": "npm test && sh scripts/package.sh",
-    "clean": "rm -rf node_modules dist workflow/meetings.alfredui/scripts",
-    "generate": "node scripts/generate-types.mjs"
+    "clean": "rm -rf node_modules dist workflow/meetings.alfredui/scripts"
   },
   "type": "module"
 }

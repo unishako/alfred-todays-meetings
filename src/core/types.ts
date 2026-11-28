@@ -1,7 +1,7 @@
 // 共通の型。JSON の形は contracts/*.schema.json から生成する (src/generated/)。
 import type { CalendarInfo, Meeting, MeetingsError, MeetingURL } from '../generated/meetings-result.ts'
 
-export type { MeetingRow, RowImage, UpdateMeetings, OpenMeeting, CloseUI } from '../generated/alfredui-actions.ts'
+export type { CloseUI, MeetingRow, OpenMeeting, RowImage, UpdateMeetings } from '../generated/alfredui-actions.ts'
 export type { ErrorResult, MeetingsResult, OkResult } from '../generated/meetings-result.ts'
 export type { CalendarInfo, Meeting, MeetingsError, MeetingURL }
 
@@ -30,6 +30,6 @@ export interface CalendarEvent {
   calendar: CalendarInfo
 }
 
-export type CalendarSource = (range: DateRange) =>
-  | { events: CalendarEvent[]; error?: undefined }
-  | { error: MeetingsError; events?: undefined }
+export type CalendarSource = (
+  range: DateRange,
+) => { events: CalendarEvent[]; error?: undefined } | { error: MeetingsError; events?: undefined }

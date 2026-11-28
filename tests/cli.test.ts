@@ -1,8 +1,9 @@
 // 実際の osascript で scripts/meetings を起動する (カレンダーは読まない)
-import test from 'node:test'
+
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
+import test from 'node:test'
 
 const script = path.join(import.meta.dirname, '../workflow/meetings.alfredui/scripts/meetings')
 const options = { skip: process.platform !== 'darwin' && 'osascript は macOS のみ', timeout: 60000 }
@@ -15,8 +16,10 @@ function run(args: string[], cwd?: string) {
 test('open-url: https の URL は open + finish', options, () => {
   const { status, stdout, stderr } = run(['open-url', 'https://meet.google.com/a?x=1&y=%20'])
   assert.equal(status, 0, stderr)
-  assert.deepEqual(JSON.parse(stdout),
-    { open: { type: 'url', src: 'https://meet.google.com/a?x=1&y=%20' }, finish: {} })
+  assert.deepEqual(JSON.parse(stdout), {
+    open: { type: 'url', src: 'https://meet.google.com/a?x=1&y=%20' },
+    finish: {},
+  })
 })
 
 test('open-url: 引数なしは閉じるだけ', options, () => {

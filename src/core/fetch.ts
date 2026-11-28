@@ -1,7 +1,13 @@
 // 引数の解釈、抽出、境界A (MeetingsResult)
 import { iso8601, makeRange, parseDay, startOfDay } from './date.ts'
 import type {
-  CalendarEvent, CalendarSource, DateRange, Meeting, MeetingsError, MeetingsResult, Timing,
+  CalendarEvent,
+  CalendarSource,
+  DateRange,
+  Meeting,
+  MeetingsError,
+  MeetingsResult,
+  Timing,
 } from './types.ts'
 import { detectMeetingURL } from './url.ts'
 
@@ -10,8 +16,10 @@ const MAX_DAYS = 14
 const invalid = (message: string) => ({ error: { code: 'invalid_arguments' as const, message } })
 
 /** `[--from YYYY-MM-DD] [--days 1..14]` を解釈する。{ range } か { error } を返す */
-export function parseRange(args: string[], now: Date):
-  { range: DateRange; error?: undefined } | { error: MeetingsError; range?: undefined } {
+export function parseRange(
+  args: string[],
+  now: Date,
+): { range: DateRange; error?: undefined } | { error: MeetingsError; range?: undefined } {
   let from = startOfDay(now)
   let days = 1
   for (let i = 0; i < args.length; i += 2) {
@@ -37,6 +45,7 @@ function toMeeting(event: CalendarEvent, range: DateRange, now: Date): Meeting |
   const meetingUrl = detectMeetingURL(event)
   if (!meetingUrl) return null
 
+  // biome-ignore lint/complexity/useMathMinMax: Date の比較。Math.max は数値を返すので使えない
   const end = event.end > event.start ? event.end : event.start
   const timing: Timing = now < event.start ? 'upcoming' : now < end ? 'ongoing' : 'ended'
   const start = iso8601(event.start)
@@ -58,12 +67,12 @@ const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
 /** start 昇順、同時刻は title 昇順 */
 export function extractMeetings(events: CalendarEvent[], range: DateRange, now: Date): Meeting[] {
   return events
-    .flatMap(event => {
+    .flatMap((event) => {
       const meeting = toMeeting(event, range, now)
       return meeting ? [{ time: event.start.getTime(), meeting }] : []
     })
     .sort((a, b) => a.time - b.time || compare(a.meeting.title, b.meeting.title))
-    .map(entry => entry.meeting)
+    .map((entry) => entry.meeting)
 }
 
 /** 境界A (MeetingsResult) */
@@ -73,8 +82,12 @@ export function fetchMeetings(args: string[], now: Date, source: CalendarSource)
     generatedAt: iso8601(now),
     range: { start: iso8601(range.start), end: iso8601(range.end) },
   })
-  const failure = (range: DateRange, error: MeetingsError): MeetingsResult =>
-    ({ ...header(range), status: 'error', meetings: [], error })
+  const failure = (range: DateRange, error: MeetingsError): MeetingsResult => ({
+    ...header(range),
+    status: 'error',
+    meetings: [],
+    error,
+  })
 
   const parsed = parseRange(args, now)
   if (parsed.error) return failure(makeRange(startOfDay(now), 1), parsed.error)

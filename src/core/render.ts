@@ -1,7 +1,16 @@
 // Alfred UI の JSON Actions (境界B)
 import { clockText, dayText, makeRange, startOfDay } from './date.ts'
 import type {
-  CloseUI, ErrorCode, Meeting, MeetingRow, MeetingsResult, OpenMeeting, Provider, RowImage, Timing, UpdateMeetings,
+  CloseUI,
+  ErrorCode,
+  Meeting,
+  MeetingRow,
+  MeetingsResult,
+  OpenMeeting,
+  Provider,
+  RowImage,
+  Timing,
+  UpdateMeetings,
 } from './types.ts'
 import { parseHTTPS } from './url.ts'
 
@@ -57,8 +66,8 @@ function toRow(meeting: Meeting): MeetingRow {
 export function renderActions(result: MeetingsResult): UpdateMeetings {
   const meetings = result.status === 'ok' ? result.meetings : []
   // 初期選択: 最初の ongoing → 最初の upcoming → 先頭行
-  const selected = meetings.find(m => m.timing === 'ongoing') ??
-    meetings.find(m => m.timing === 'upcoming') ?? meetings[0]
+  const selected =
+    meetings.find((m) => m.timing === 'ongoing') ?? meetings.find((m) => m.timing === 'upcoming') ?? meetings[0]
   const placeholder = result.status === 'ok' ? EMPTY_PLACEHOLDER : ERROR_PLACEHOLDERS[result.error.code]
   const meetingsView = {
     placeholder,
@@ -70,7 +79,5 @@ export function renderActions(result: MeetingsResult): UpdateMeetings {
 
 /** https の URL なら開いて閉じる。それ以外 (一覧が空で ↩ など) は閉じるだけ */
 export function openURLAction(argument: string | undefined): OpenMeeting | CloseUI {
-  return argument && parseHTTPS(argument)
-    ? { open: { type: 'url', src: argument }, finish: {} }
-    : { finish: {} }
+  return argument && parseHTTPS(argument) ? { open: { type: 'url', src: argument }, finish: {} } : { finish: {} }
 }

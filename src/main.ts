@@ -35,12 +35,14 @@ export function run(argv: string[]): void {
       output(openURLAction(args[0]))
       break
     default:
-      log([
-        'usage:',
-        '  meetings fetch [--from YYYY-MM-DD] [--days 1..14]',
-        '  meetings ui-actions [--from YYYY-MM-DD] [--days 1..14]',
-        '  meetings open-url <url>',
-      ].join('\n'))
+      log(
+        [
+          'usage:',
+          '  meetings fetch [--from YYYY-MM-DD] [--days 1..14]',
+          '  meetings ui-actions [--from YYYY-MM-DD] [--days 1..14]',
+          '  meetings open-url <url>',
+        ].join('\n'),
+      )
       $.exit(2)
   }
 }

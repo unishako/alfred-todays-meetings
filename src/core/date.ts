@@ -10,8 +10,10 @@ export function iso8601(date: Date): string {
   const offset = -date.getTimezoneOffset()
   const sign = offset < 0 ? '-' : '+'
   const abs = Math.abs(offset)
-  return `${dayText(date)}T${clockText(date)}:${pad(date.getSeconds())}` +
+  return (
+    `${dayText(date)}T${clockText(date)}:${pad(date.getSeconds())}` +
     `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
+  )
 }
 
 export function startOfDay(date: Date): Date {
