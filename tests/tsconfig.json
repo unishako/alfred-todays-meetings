@@ -1,13 +1,13 @@
 {
+  "extends": "../tsconfig.json",
   "compilerOptions": {
-    "target": "es2022",
-    "lib": ["es2022"],
-    "module": "nodenext",
-    "moduleDetection": "legacy",
-    "types": ["node"],
-    "strict": true,
-    "noEmit": true,
-    "erasableSyntaxOnly": true
+    "types": [
+      "node"
+    ]
   },
-  "include": ["./**/*.ts", "../src/core.ts"]
+  "include": [
+    "./**/*.ts",
+    "../src/core",
+    "../src/generated"
+  ]
 }

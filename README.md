@@ -60,8 +60,11 @@ npm run clean       # 生成物と node_modules を削除
 
 | パス | 役割 |
 |---|---|
-| `src/core.ts` | 型、URL 検出、抽出、UI 用への変換 (EventKit 非依存) |
-| `src/meetings.ts` | CLI と EventKit からの取得 |
+| `src/core/` | URL 検出、抽出、UI 用への変換 (EventKit 非依存) |
+| `src/main.ts` | CLI の入口 |
+| `src/jxa/` | EventKit からの取得と、macOS の API の型宣言 |
+| `src/generated/` | `contracts/` の Schema から生成した型 (`npm run generate`、直接編集しない) |
+| `scripts/` | ビルド、梱包、型の生成 |
 | `tests/` | テスト (`node:test`、TypeScript) |
 | `workflow/` | ワークフロー定義、アイコン、Alfred UI の画面定義 |
 | `contracts/` | 契約 (JSON Schema と fixture) |

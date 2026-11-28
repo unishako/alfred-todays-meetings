@@ -40,7 +40,7 @@ macOS のカレンダーから Web会議URL を含む予定 (meeting) を抽出�
 | B | UI 変換層 `meetings ui-actions` | Alfred UI (`ui.json` の `meetingsView`) | `alfredui-meetings-actions.schema.json` + 下記「UI コンポーネント id」 |
 
 - 契約変更の承認者: リポジトリオーナー (1 名)
-- 取得層と変換層は同じコマンドのサブコマンドとして実装してよい。ただし、変換層 (`src/core.ts`) は `MeetingsResult` 型だけに依存し、EventKit を参照しない。EventKit を扱うのは `src/meetings.ts` のみ。
+- 取得層と変換層は同じコマンドのサブコマンドとして実装してよい。ただし、変換層 (`src/core/`) は `MeetingsResult` 型だけに依存し、EventKit を参照しない。EventKit を扱うのは `src/jxa/` のみ。
 
 ## 境界A: `meetings fetch`
 
@@ -162,15 +162,15 @@ meetings open-url <url>
 
 ## 検証方法
 
-- `make test` で `src/*.ts` を型チェック・ビルドし、テスト (`tests/*.test.ts`) を型チェックしてから、出力した `core.js` を `node:test` (`TZ=Asia/Tokyo`) で検証する
-- Schema の制約は TypeScript の型で表現する:
-  - enum (`status` / `timing` / `provider` / `source` / `error.code` / `badge.text`) → 文字列リテラルの union
-  - `status` と `meetings` / `error` の組み合わせ → `MeetingsResult` を判別可能な union にして排他にする
-  - `additionalProperties: false` → golden test (fixture と構造が完全一致) で余計なキーが無いことを保証する
+- `npm test` は、生成した型と Schema の一致、ビルドと型チェックを確認し、`node:test` (`TZ=Asia/Tokyo`) を実行する。`src/core/` のカバレッジが 80% 未満なら失敗する
+- 型は Schema から生成する (`npm run generate` → `src/generated/`)。手で書き直さない
+  - enum は文字列リテラルの union、`status` と `meetings` / `error` の組み合わせは `OkResult | ErrorResult` の union になる
+  - `additionalProperties: false` は golden test (fixture と構造が完全一致) でも確認する
 - `^https://` は URL 検出のテストで担保する。`end >= start` は抽出処理で保証する
-- Schema ファイルは仕様書として正とし、変更したら上記の型とテストを同じ変更で更新する
+- Schema ファイルが正。変更したら `npm run generate` を実行し、実装とテストを同じ変更で更新する
+- macOS の API の型 (`src/jxa/globals.d.ts`) は手書きで、コンパイラは実際の API との一致を確認できない。変更したら実機で確認する
 - Schema (`tests/contracts.test.ts`): `contracts/` の JSON の構文と、fixture と実装の出力が Schema に適合することを確認する
-- 取得層: EventKit は取得関数として差し替え、スタブのイベントから生成した出力を fixture と比較する (成功 / 0 件 / 権限拒否 / 終日 / URL なし / 日またぎ)。権限の状態からエラーへの変換も `core.ts` でテストする
+- 取得層: EventKit は取得関数として差し替え、スタブのイベントから生成した出力を fixture と比較する (成功 / 0 件 / 権限拒否 / 終日 / URL なし / 日またぎ)。権限の状態からエラーへの変換も `src/core/` でテストする
 - 起動 (`tests/cli.test.ts`、macOS のみ): `osascript` で `scripts/meetings` を実行し、カレンダーを読まないコマンドの出力と終了コードを確認する。EventKit からの取得は自動テストの対象外で、実機で確認する
 - 変換層: `fixtures/meetings-result.{ok,empty,access-denied}.json` を入力にして、出力が `alfredui-actions.{ok,empty,access-denied}.json` と一致すること (golden test)
 - `open-url`: https の URL → `alfredui-actions.open.json` の形、空文字・`{value:...}`・`http://` → `alfredui-actions.close.json`

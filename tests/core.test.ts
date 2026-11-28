@@ -1,13 +1,14 @@
-// 実行: make test (TZ=Asia/Tokyo node --test)
+// 実行: npm test (TZ=Asia/Tokyo)
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { createRequire } from 'node:module'
 import path from 'node:path'
+import * as core from '../src/core/index.ts'
+import type {
+  CalendarEvent, DateRange, ErrorCode, Meeting, MeetingsError, MeetingsResult, Provider, Timing,
+} from '../src/core/index.ts'
 
 const root = path.join(import.meta.dirname, '..')
-const core: typeof MeetingsCore =
-  createRequire(import.meta.url)(path.join(root, 'workflow/meetings.alfredui/scripts/core.js'))
 
 const fixture = (name: string) => JSON.parse(fs.readFileSync(path.join(root, 'contracts/fixtures', name), 'utf8'))
 const date = (iso: string) => new Date(iso)

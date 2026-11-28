@@ -25,7 +25,7 @@ test('open-url: 引数なしは閉じるだけ', options, () => {
   assert.deepEqual(JSON.parse(stdout), { finish: {} })
 })
 
-test('相対パスで起動しても core.js を読み込める (Alfred UI と同じ形)', options, () => {
+test('相対パスで起動できる (Alfred UI と同じ形)', options, () => {
   const uiRoot = path.join(import.meta.dirname, '../workflow/meetings.alfredui')
   const { status, stdout, stderr } = spawnSync('scripts/meetings', ['open-url', ''], { encoding: 'utf8', cwd: uiRoot })
   assert.equal(status, 0, stderr)

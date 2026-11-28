@@ -2,14 +2,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { createRequire } from 'node:module'
 import path from 'node:path'
+import * as core from '../src/core/index.ts'
 import { Ajv2020 } from 'ajv/dist/2020.js'
 
 const root = path.join(import.meta.dirname, '..')
 const contracts = path.join(root, 'contracts')
-const core: typeof MeetingsCore =
-  createRequire(import.meta.url)(path.join(root, 'workflow/meetings.alfredui/scripts/core.js'))
 
 const readJSON = (file: string) => JSON.parse(fs.readFileSync(path.join(contracts, file), 'utf8'))
 const jsonFiles = fs.readdirSync(contracts, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.json'))
@@ -58,6 +56,15 @@ test('境界A: Schema は不正な値を拒否する', () => {
   schema.rejects({ ...ok, schemaVersion: '2.0' }, '未知の schemaVersion')
   schema.rejects({ ...ok, status: 'partial' }, '未知の status')
   schema.rejects({ ...ok, status: 'error' }, 'status=error で meetings がある')
+  const error = { code: 'calendar_fetch_failed', message: 'x' }
+  schema.rejects({ ...ok, error }, 'status=ok で error がある')
+  const failed = readJSON('fixtures/meetings-result.access-denied.json')
+  schema.rejects({ ...failed, error: null }, 'status=error で error が null')
+  const { error: _error, ...withoutError } = failed
+  schema.rejects(withoutError, 'status=error で error が無い')
+  const { meetings: _meetings, ...withoutMeetings } = ok
+  schema.rejects(withoutMeetings, 'status=ok で meetings が無い')
+  schema.rejects({ ...ok, extra: 1 }, '未知のキー')
 })
 
 test('境界B: fixture と実装の出力が Schema に適合する', () => {

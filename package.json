@@ -2,8 +2,11 @@
   "name": "alfred-todays-meetings",
   "private": true,
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
+    "esbuild": "0.28.2",
+    "json-schema-to-typescript": "16.0.0",
     "typescript": "^7.0.2"
   },
   "license": "MIT",
@@ -13,8 +16,10 @@
   "scripts": {
     "build": "sh scripts/build.sh",
     "typecheck": "tsc -p tests",
-    "test": "npm run build && npm run typecheck && TZ=Asia/Tokyo node --test --experimental-test-coverage --test-coverage-include='workflow/meetings.alfredui/scripts/core.js' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 'tests/**/*.test.ts'",
+    "test": "npm run generate -- --check && npm run build && npm run typecheck && TZ=Asia/Tokyo node --test --experimental-test-coverage --test-coverage-include='src/core/**' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 'tests/**/*.test.ts'",
     "package": "npm test && sh scripts/package.sh",
-    "clean": "rm -rf node_modules dist workflow/meetings.alfredui/scripts"
-  }
+    "clean": "rm -rf node_modules dist workflow/meetings.alfredui/scripts",
+    "generate": "node scripts/generate-types.mjs"
+  },
+  "type": "module"
 }
