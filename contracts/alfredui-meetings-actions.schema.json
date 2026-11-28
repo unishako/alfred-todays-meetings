@@ -38,7 +38,7 @@
                     "select": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "初期選択する行の uid。最初の ongoing → 最初の upcoming → 先頭行 の順で決める。src が空のときは出力しない。(スパイク S4 で動作確認済み)"
+                      "description": "初期選択する行の uid。最初の ongoing → 最初の upcoming → 先頭行 の順で決める。src が空のときは出力しない。(contracts/README.md「実機で確認した挙動」の 1)"
                     },
                     "data": {
                       "type": "object",

@@ -46,12 +46,14 @@ macOS のカレンダーから今日の Web会議 (Zoom / Google Meet / Microsof
 
 ## 開発
 
-必要なもの: Node.js (26 で確認)。
+必要なもの: Node.js 26 以降 (`.nvmrc`)。
 
 ```sh
-make build     # src/*.ts を型チェックして workflow/meetings.alfredui/scripts/ に出力
-make test      # ビルドしてテスト (CI でも push と pull request のたびに実行)
-make package   # dist/Todays-Meetings.alfredworkflow を作る
+npm ci              # 依存をインストール
+npm run build       # src/*.ts を型チェックして workflow/meetings.alfredui/scripts/ に出力
+npm test            # ビルドしてテスト (カバレッジが 80% 未満なら失敗)
+npm run package     # テストして dist/Todays-Meetings.alfredworkflow を作る (CI でも実行)
+npm run clean       # 生成物と node_modules を削除
 ```
 
 実体は `osascript` で動く JavaScript (JXA) です。`workflow/meetings.alfredui/scripts/` はビルドの出力なので直接編集しません。仕様は [`contracts/README.md`](contracts/README.md) にあります。

@@ -8,7 +8,7 @@ macOS のカレンダーから Web会議URL を含む予定 (meeting) を抽出�
 | 項目 | 決定 |
 |---|---|
 | 実装言語 | TypeScript → JavaScript (JXA、`osascript` で実行)。UI の見た目は `ui.json` (2026-11-27 変更: 以前は Swift。未公証のバイナリは配布先の macOS にブロックされるため) |
-| 検証 | Node 標準の `node:test` (`make test`)。Schema の検証には `ajv` を使う (2026-11-27 変更: 以前は検証しておらず、壊れた Schema に気付けなかった) |
+| 検証 | Node 標準の `node:test` (`npm test`)。Schema の検証には `ajv` を使う (2026-11-27 変更: 以前は検証しておらず、壊れた Schema に気付けなかった) |
 | 起動方法 | キーワード `mtg` のみ (ホットキーは使わない) |
 | 抽出条件 | Web会議URL を含む予定のみ |
 | 表示範囲 | 今日 1 日 (`--days` で最大 14 日) |
@@ -115,7 +115,7 @@ meetings open-url <url>
 - `<url>` が `https://` で始まり URL として妥当 → `OpenMeeting` (`open` + `finish`)
 - それ以外 (空、未置換のプレースホルダ、http 等) → `CloseUI` (何も開かずに UI を閉じる)。行の URL は常に https なので、実質「一覧が空 (予定なし・エラー) のときに ↩」の場合 (2026-11-22 変更: 以前は閉じずに placeholder を変えていた)
 - 終了コードは常に `0`
-- 理由: json action の `src` 内のプレースホルダは Alfred UI が置換しない (スパイクで確認)。置換されるのは action の `args` だけなので、URL は script の引数で受け取る
+- 理由: json action の `src` 内のプレースホルダは Alfred UI が置換しない (下記「実機で確認した挙動」の 3)。置換されるのは action の `args` だけなので、URL は script の引数で受け取る
 
 ### UI コンポーネント id (ui.json との契約)
 
@@ -141,7 +141,7 @@ meetings open-url <url>
 - `meetingsView` の行をダブルクリック (`doubleclicked`) しても、↩ と同じ script action を実行する
 - 開いたときの初期選択: 最初の `ongoing` 行 → なければ最初の `upcoming` 行 → なければ先頭行 (`meetingsView.select` に uid を指定する)
 
-### ui.json の実装上の注意 (スパイクで判明)
+### ui.json の実装上の注意 (実機で判明)
 
 - ラベルの自動の高さは日本語 (ヒラギノへのフォールバック) で不足し、文字の下が切れる。**セル内のラベルには `constraints.size.height: 20` を明示**し、セルの高さは `56` にする
 - 横並びには `inline` (`horizontal`) ではなく `border` レイアウトを使う (`inline` では中央寄せになり、高さも不足した)
